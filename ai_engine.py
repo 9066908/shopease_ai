@@ -511,6 +511,26 @@ def _demo_fallback_chat(session_id: str, user_message: str) -> dict[str, Any]:
                 "model": "demo-fallback",
             }
 
+    # 4b. Greeting / help (check before product search so "hi"/"hello" don't search the catalog)
+    greeting_words = {"hi", "hii", "hello", "hey", "helo", "hola", "namaste", "help", "start"}
+    stripped_alpha = re.sub(r"[^a-z\s]", "", lower).strip()
+    if stripped_alpha in greeting_words or stripped_alpha in {"good morning", "good afternoon", "good evening"}:
+        _DEMO_STATE.pop(session_id, None)
+        return {
+            "reply": (
+                "Hi! I'm **ShopEase AI**, your online shopping & support assistant.\n\n"
+                "You can ask me to:\n"
+                "- **Find products** (e.g., *\"Wireless earbuds under ₹2,500\"*)\n"
+                "- **Track an order** (e.g., *\"Track ORD-1002\"*)\n"
+                "- **Request a return or refund** (e.g., *\"I need a refund\"*)\n"
+                "- **Cancel an order** (e.g., *\"Cancel ORD-1004\"*)\n"
+                "- **Ask store policies** (shipping, warranty, promo codes, payments)"
+            ),
+            "tools_used": [],
+            "mode": "demo",
+            "model": "demo-fallback",
+        }
+
     # 5. Product search (with follow-up budget refinement)
     price_match = re.search(r"(?:under|below|less than|max|<=?)\s*(?:rs\.?|inr|₹)?\s*(\d[\d,]*)", lower)
     max_price = float(price_match.group(1).replace(",", "")) if price_match else None
