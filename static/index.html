@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase AI — Smart Shopping &amp; Support Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="chat-panel">
+      <header class="chat-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">SE</div>
+          <div>
+            <h1>ShopEase AI</h1>
+            <p class="subtitle">Smart Online Shopping &amp; Customer Support Assistant</p>
+          </div>
+        </div>
+        <button class="btn-secondary" id="newChatBtn" type="button">New Chat</button>
+      </header>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+      <form class="chat-composer" id="chatForm">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Ask ShopEase AI (e.g., 'Track ORD-1002' or 'Find wireless earbuds under ₹2,500')..."
+          autocomplete="off"
+          required
+        />
+        <button class="btn-primary" id="sendBtn" type="submit">Send</button>
+      </form>
+
+      <div class="demo-drawer">
+        <button
+          class="demo-toggle"
+          id="toggleDemoBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="demoDrawerBody"
+        >
+          <span>Sample Prompts &amp; Orders</span>
+          <span class="chevron" id="demoChevron">&#9652;</span>
+        </button>
+
+        <div class="demo-drawer-body hidden" id="demoDrawerBody">
+          <div class="drawer-grid">
+            <section class="drawer-section">
+              <h2>Try Asking</h2>
+              <div class="prompt-list" id="quickPrompts">
+                <button class="prompt-chip" type="button" data-prompt="Show wireless earbuds or headphones under ₹2,500">
+                  Wireless earbuds under ₹2,500
+                </button>
+                <button class="prompt-chip" type="button" data-prompt="Track my order ORD-1007">
+                  Why is ORD-1007 delayed?
+                </button>
+                <button class="prompt-chip" type="button" data-prompt="Can I return order ORD-1003?">
+                  Check expired return (ORD-1003)
+                </button>
+                <button class="prompt-chip" type="button" data-prompt="Cancel my order ORD-1004 because I ordered the wrong item">
+                  Cancel order ORD-1004
+                </button>
+                <button class="prompt-chip" type="button" data-prompt="Do you have any student discounts or promo codes?">
+                  Student discounts &amp; offers
+                </button>
+              </div>
+            </section>
+
+            <section class="drawer-section">
+              <div class="section-header">
+                <h2>Sample Orders</h2>
+                <button class="link-btn" id="resetOrdersBtn" type="button" title="Reset sample order statuses">
+                  Reset Data
+                </button>
+              </div>
+              <div class="orders-list" id="ordersList">
+                <p class="muted">Loading sample orders...</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
